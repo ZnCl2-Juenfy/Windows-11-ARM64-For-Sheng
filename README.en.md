@@ -14,6 +14,12 @@ Windows 11 ARM64 UEFI, ACPI, signed drivers, GPU/video UMDs, and installer for X
   - macOS / Linux: `./installer/install.sh`
   - Windows: `installer\install.bat`
 
+## Windows recovery
+
+After a fresh install or a WinPE driver update, the first Windows session configures **WinRE** in the boot menu. Select it to open Microsoft's graphical recovery tools. Windows remains the default. The recovery entry never runs the unattended installer or driver updater.
+
+The standard layout requires `WINSTAGE` and an unencrypted `C:\Recovery\WindowsRE\Winre.wim`. Damage to the Windows volume can also make this entry unavailable. Setup backs up boot settings and the original image under `C:\Recovery\ShengBackup-*` and adds GPT protection and touch support to the recovery image. A custom recovery location, disk encryption or pending setup media will skip provisioning and log the reason in `C:\WinSheng\logs\init_ckpt.log`.
+
 ## Clone
 
 ```bash

@@ -14,6 +14,12 @@
   - macOS / Linux：`./installer/install.sh`
   - Windows：`installer\install.bat`
 
+## Windows 恢复环境
+
+全新安装或通过 WinPE 更新后，首次进入 Windows 时会配置 **WinRE**。在开机菜单中选择它即可进入微软图形恢复环境。默认仍启动 Windows。此入口不会运行安装或驱动更新脚本。
+
+标准分区布局需要保留 `WINSTAGE` 和未加密的 `C:\Recovery\WindowsRE\Winre.wim`。系统分区损坏时，此入口也可能无法使用。脚本会备份启动配置和原镜像到 `C:\Recovery\ShengBackup-*`，并向恢复镜像添加 GPT 保护和触摸驱动。若检测到自定义恢复位置、加密卷或待安装介质，脚本会跳过配置并记录到 `C:\WinSheng\logs\init_ckpt.log`。
+
 ## 克隆仓库
 
 ```bash

@@ -91,13 +91,13 @@ class DeploymentTests(Workspace):
             (dist / name).write_bytes(b'boot image')
         scripts = self.root / 'scripts'
         scripts.mkdir()
-        for name in ('WinShengInit.ps1', 'Configure-GptGuard.ps1', 'FixWcn7850PciePm.ps1', 'unattend.xml'):
+        for name in ('WinShengInit.ps1', 'Configure-GptGuard.ps1', 'Configure-WinRE.ps1', 'FixWcn7850PciePm.ps1', 'unattend.xml'):
             (scripts / name).write_text('fixture')
 
     def test_bundle_refresh_and_failure(self):
         self.fixture()
         bundle = deploy.prepare(self.root, False)
-        for path in ('WinSheng/Configure-GptGuard.ps1', 'WinSheng/umd_x86/sample', 'WinSheng/umd/sample',
+        for path in ('WinSheng/Configure-GptGuard.ps1', 'WinSheng/Configure-WinRE.ps1', 'WinSheng/umd_x86/sample', 'WinSheng/umd/sample',
                      'WinSheng/firmware/sample', 'uefi/UEFI-sheng-16gb.img', 'Windows/Panther/unattend.xml'):
             self.assertTrue((bundle / path).is_file())
         (bundle / 'old').touch()

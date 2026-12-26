@@ -1249,6 +1249,21 @@ if (Test-Path -LiteralPath (Join-Path $keysDir 'ShengKeys.inf')) {
     }
 }
 
+# Only PE setup replaces WINSTAGE and the ESP. Ordinary in-place driver
+# updates must not change recovery or repeatedly remount a 1 GB WIM.
+$winRePending = 'C:\WinSheng\winre_pending.flag'
+if ((Test-Path -LiteralPath $winRePending) -and !$script:CertTrustFailed) {
+    try {
+        Write-Ckpt 'STEP2_WINRE'
+        & 'C:\WinSheng\Configure-WinRE.ps1'
+        Remove-Item -LiteralPath $winRePending -ErrorAction Stop
+        Write-Ckpt 'STEP2_WINRE_OK'
+    } catch {
+        Write-Ckpt "STEP2_WINRE_ERR $($_.Exception.Message)"
+        Write-Warning "[WinRE] Recovery setup incomplete, keeping retry flag. $($_.Exception.Message)"
+    }
+}
+
 # 3. Ensure authentic sheng firmware & GPU/Video UMDs are in place (SHA256-checked, TrustedInstaller & in-use safe)
 Write-Ckpt 'STEP3_FW'
 if (Test-Path 'C:\WinSheng\firmware') {

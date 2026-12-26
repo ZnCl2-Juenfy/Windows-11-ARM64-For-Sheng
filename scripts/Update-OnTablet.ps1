@@ -502,7 +502,7 @@ try {
         }
         [void](Sync-StagedFilesByHash -SourceDir $srcScc -DestDir 'C:\WinSheng\tools\surface-mode-winui3')
     }
-    foreach ($sf in @('WinShengInit.ps1', 'FixWcn7850PciePm.ps1', 'Configure-GptGuard.ps1', 'WinShengStress.ps1')) {
+    foreach ($sf in @('WinShengInit.ps1', 'FixWcn7850PciePm.ps1', 'Configure-GptGuard.ps1', 'Configure-WinRE.ps1', 'WinShengStress.ps1')) {
         $sp = Join-Path $srcScripts $sf
         if (Test-Path -LiteralPath $sp) {
             Copy-Item -LiteralPath $sp -Destination (Join-Path 'C:\WinSheng' $sf) -Force

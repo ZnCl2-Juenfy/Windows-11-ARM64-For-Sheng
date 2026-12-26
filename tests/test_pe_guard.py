@@ -45,6 +45,22 @@ class PeGuardTests(unittest.TestCase):
         self.assertIn(":stop_unsafe", cmd)
         self.assertIn("WinShengPeDrivers.cmd", cmd)
 
+    def test_recovery_is_never_suppressed_by_pe(self):
+        scripts = [(ROOT / 'scripts/WinShengPeInstall.cmd').read_text()]
+        for mode, esp in (('dual', 30), ('single', 27)):
+            args = mode, esp, esp + 1, esp + 2
+            scripts += [generate_payload.generate_pe_install_cmd(*args, 1),
+                        generate_payload.generate_pe_update_drivers_cmd(*args)]
+        for script in scripts:
+            self.assertNotRegex(script.lower(), r'recoveryenabled\s+(no|off)|ignoreallfailures|reagentc.*?/disable')
+            self.assertEqual(script.count('winre_pending.flag'), 1)
+            self.assertIn('winre_pending.flag', script.split('exit 0', 1)[0])
+        setup = (ROOT / 'scripts/Configure-WinRE.ps1').read_text()
+        self.assertIn(r'\Recovery\WindowsRE\Winre.wim', setup)
+        self.assertNotIn('/boottore', setup.lower())
+        self.assertLess(setup.index('if ($ValidateOnly)'), setup.index("@('/export'"))
+        self.assertLess(setup.index('WINSTAGE BCD readback'), setup.index('Copy($loader, $entry'))
+
     def test_all_winpe_labels_and_final_audit(self):
         for mode, esp in (("dual", 30), ("single", 27)):
             args = mode, esp, esp + 1, esp + 2
@@ -71,6 +87,7 @@ class PeGuardTests(unittest.TestCase):
                 env = dict(os.environ, WINSHENG_E2E_STRESS_FLAG=stress)
                 with patch.object(sys, "argv", argv + [action]), patch.object(os, "environ", env):
                     self.assertEqual(generate_payload.main(), 0)
+                self.assertTrue((out / "WinSheng/Configure-WinRE.ps1").is_file())
                 self.assertEqual((out / "WinShengPeDrivers.id").exists(), action == "update-drivers")
                 self.assertEqual((out / "unattend.xml").exists(), action == "install")
                 for parent in (out, out / "WinSheng"):

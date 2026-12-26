@@ -47,8 +47,6 @@ echo [4/5] Configuring UEFI Boot Manager bcdboot on %ESP% and testsigning...
 bcdboot W:\Windows /s %ESP% /f UEFI >> %LOG% 2>&1
 bcdedit /store %ESP%\EFI\Microsoft\Boot\BCD /set {default} testsigning on >> %LOG% 2>&1
 bcdedit /store %ESP%\EFI\Microsoft\Boot\BCD /set {default} nointegritychecks on >> %LOG% 2>&1
-bcdedit /store %ESP%\EFI\Microsoft\Boot\BCD /set {default} recoveryenabled no >> %LOG% 2>&1
-bcdedit /store %ESP%\EFI\Microsoft\Boot\BCD /set {default} bootstatuspolicy ignoreallfailures >> %LOG% 2>&1
 bcdedit /store %ESP%\EFI\Microsoft\Boot\BCD /set {default} bootlog no >> %LOG% 2>&1
 bcdedit /store %ESP%\EFI\Microsoft\Boot\BCD /set {default} sos off >> %LOG% 2>&1
 bcdedit /store %ESP%\EFI\Microsoft\Boot\BCD /set {default} debug off >> %LOG% 2>&1
@@ -56,7 +54,8 @@ bcdedit /store %ESP%\EFI\Microsoft\Boot\BCD /set {default} bootdebug off >> %LOG
 bcdedit /store %ESP%\EFI\Microsoft\Boot\BCD /set {bootmgr} timeout 3 >> %LOG% 2>&1
 
 echo [5/5] Disabling installer auto-boot on %SRC% so next UEFI boot enters Windows 11 directly...
-ren %SRC%\EFI\Boot\bootaa64.efi bootaa64.efi.installed >> %LOG% 2>&1
+ren %SRC%\EFI\Boot\bootaa64.efi WinShengPe.efi >> %LOG% 2>&1
+echo pending > W:\WinSheng\winre_pending.flag
 echo DONE > W:\WinSheng\pe_install_done.txt
 copy /Y %LOG% W:\WinSheng\pe_install.log >nul 2>&1
 echo ========================================================================
