@@ -614,8 +614,6 @@ if exist "%SRC%\\efi\\boot\\bootaa64.efi" (
 X:\\Windows\\System32\\WinShengGptFix.exe --fix-disk %UFS_DISK% >> "%LOG%" 2>&1
 if not "!ERRORLEVEL!"=="0" goto :stage_fail
 call :check_ufs final || goto :stop_unsafe
-echo pending > "!WIN_DRV!\\WinSheng\\winre_pending.flag"
-if not "!ERRORLEVEL!"=="0" goto :stage_fail
 echo DONE > "!WIN_DRV!\\WinSheng\\pe_install_done.txt"
 if not "!ERRORLEVEL!"=="0" goto :stage_fail
 copy /Y "%LOG%" "!WIN_DRV!\\WinSheng\\pe_install.log" >nul 2>&1
@@ -1122,8 +1120,6 @@ if not exist "%WIN_DRV%\\WinSheng\\logs" mkdir "%WIN_DRV%\\WinSheng\\logs" 2>nul
 copy /Y "%LOG%" "%WIN_DRV%\\WinSheng\\logs\\pe_update_drivers.log" >nul 2>&1
 if not "!ERRORLEVEL!"=="0" goto :update_fail
 call :check_ufs final || goto :stop_unsafe
-echo pending > "%WIN_DRV%\\WinSheng\\winre_pending.flag"
-if not "!ERRORLEVEL!"=="0" goto :update_fail
 echo [7/7] All drivers updated cleanly ^(UEFI: !UEFI_OUTCOME!^)! Rebooting into Windows 11 in 4s...
 echo === WinSheng Update All Drivers COMPLETE (UEFI=!UEFI_OUTCOME!) === >> "%LOG%"
 ping -n 5 127.0.0.1 >nul
@@ -1691,7 +1687,6 @@ def main() -> int:
     if not init_ps1.is_file():
         raise FileNotFoundError(f"Required script missing: {init_ps1}")
     shutil.copy2(init_ps1, ws_dir / "WinShengInit.ps1")
-    shutil.copy2(repo_root / "scripts" / "Configure-WinRE.ps1", ws_dir / "Configure-WinRE.ps1")
     wcn_pm_ps1 = repo_root / "scripts" / "FixWcn7850PciePm.ps1"
     if not wcn_pm_ps1.is_file():
         raise FileNotFoundError(f"Required script missing: {wcn_pm_ps1}")

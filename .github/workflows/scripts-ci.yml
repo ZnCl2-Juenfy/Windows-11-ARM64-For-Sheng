@@ -131,7 +131,6 @@ jobs:
             "scripts\Update-OnTablet.ps1",
             "scripts\WinShengInit.ps1",
             "scripts\Configure-GptGuard.ps1",
-            "scripts\Configure-WinRE.ps1",
             "scripts\FixWcn7850PciePm.ps1",
             "drivers\NovatekTouch\tools\Start-PenBridge.ps1",
             "drivers\NovatekTouch\tools\Pair-FocusPen.ps1",

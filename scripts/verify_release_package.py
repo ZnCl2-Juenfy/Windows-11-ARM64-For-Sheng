@@ -170,7 +170,6 @@ REQUIRED_ROOT_FILES = (
     "scripts/WinShengInit.ps1",
     "scripts/FixWcn7850PciePm.ps1",
     "scripts/Configure-GptGuard.ps1",
-    "scripts/Configure-WinRE.ps1",
     "installer/install.sh",
     "installer/install.bat",
     "installer/ensure_fastboot.py",

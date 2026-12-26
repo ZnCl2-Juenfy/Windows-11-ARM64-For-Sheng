@@ -57,7 +57,7 @@ def stage(source: Path, bundle: Path) -> None:
     ws = bundle / 'WinSheng'
     for name in ('drivers', 'firmware', 'umd', 'umd_x86', 'tools', 'compat'):
         shutil.copytree(dist / name, ws / name)
-    for name in ('WinShengInit.ps1', 'FixWcn7850PciePm.ps1', 'Configure-GptGuard.ps1', 'Configure-WinRE.ps1'):
+    for name in ('WinShengInit.ps1', 'FixWcn7850PciePm.ps1', 'Configure-GptGuard.ps1'):
         shutil.copy2(scripts / name, ws / name)
     boot = bundle / 'uefi'
     boot.mkdir()

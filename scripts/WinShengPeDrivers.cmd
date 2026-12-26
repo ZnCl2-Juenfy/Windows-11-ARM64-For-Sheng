@@ -48,7 +48,6 @@ if not exist "%target%\WinSheng\logs\" mkdir "%target%\WinSheng\logs"
 copy /y "%payload%WinShengInit.ps1" "%target%\WinSheng\WinShengInit.ps1" >>"%log%" 2>&1
 if exist "%payload%FixWcn7850PciePm.ps1" copy /y "%payload%FixWcn7850PciePm.ps1" "%target%\WinSheng\FixWcn7850PciePm.ps1" >>"%log%" 2>&1
 if exist "%payload%Configure-GptGuard.ps1" copy /y "%payload%Configure-GptGuard.ps1" "%target%\WinSheng\Configure-GptGuard.ps1" >>"%log%" 2>&1
-if exist "%payload%Configure-WinRE.ps1" copy /y "%payload%Configure-WinRE.ps1" "%target%\WinSheng\Configure-WinRE.ps1" >>"%log%" 2>&1
 if exist "%payload%Drivers\WinShengGptGuard\WinShengGptGuard.sys" (
     copy /y "%payload%Drivers\WinShengGptGuard\WinShengGptGuard.sys" "%systemDrivers%\WinShengGptGuard.sys" >>"%log%" 2>&1
     reg load HKLM\OFF_SYS "%target%\Windows\System32\config\SYSTEM" >>"%log%" 2>&1
