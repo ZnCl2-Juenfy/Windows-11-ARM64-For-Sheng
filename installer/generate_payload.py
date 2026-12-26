@@ -587,6 +587,10 @@ bcdedit /store !ESP!\\EFI\\Microsoft\\Boot\\BCD /set {{default}} testsigning on 
 if not "!ERRORLEVEL!"=="0" goto :esp_fail
 bcdedit /store !ESP!\\EFI\\Microsoft\\Boot\\BCD /set {{default}} nointegritychecks on >> "%LOG%" 2>&1
 if not "!ERRORLEVEL!"=="0" goto :esp_fail
+bcdedit /store !ESP!\\EFI\\Microsoft\\Boot\\BCD /set {{default}} recoveryenabled no >> "%LOG%" 2>&1
+if not "!ERRORLEVEL!"=="0" goto :esp_fail
+bcdedit /store !ESP!\\EFI\\Microsoft\\Boot\\BCD /set {{default}} bootstatuspolicy ignoreallfailures >> "%LOG%" 2>&1
+if not "!ERRORLEVEL!"=="0" goto :esp_fail
 bcdedit /store !ESP!\\EFI\\Microsoft\\Boot\\BCD /set {{default}} bootlog no >> "%LOG%" 2>&1
 if not "!ERRORLEVEL!"=="0" goto :esp_fail
 bcdedit /store !ESP!\\EFI\\Microsoft\\Boot\\BCD /set {{default}} sos off >> "%LOG%" 2>&1
@@ -1095,6 +1099,10 @@ if not exist "!ESP!\\EFI\\Microsoft\\Boot\\bootmgfw.efi" goto :update_fail
 bcdedit /store !ESP!\\EFI\\Microsoft\\Boot\\BCD /set {{default}} testsigning on >> "%LOG%" 2>&1
 if not "!ERRORLEVEL!"=="0" goto :update_fail
 bcdedit /store !ESP!\\EFI\\Microsoft\\Boot\\BCD /set {{default}} nointegritychecks on >> "%LOG%" 2>&1
+if not "!ERRORLEVEL!"=="0" goto :update_fail
+bcdedit /store !ESP!\\EFI\\Microsoft\\Boot\\BCD /set {{default}} recoveryenabled no >> "%LOG%" 2>&1
+if not "!ERRORLEVEL!"=="0" goto :update_fail
+bcdedit /store !ESP!\\EFI\\Microsoft\\Boot\\BCD /set {{default}} bootstatuspolicy ignoreallfailures >> "%LOG%" 2>&1
 if not "!ERRORLEVEL!"=="0" goto :update_fail
 bcdedit /store !ESP!\\EFI\\Microsoft\\Boot\\BCD /set {{bootmgr}} timeout 3 >> "%LOG%" 2>&1
 if not "!ERRORLEVEL!"=="0" goto :update_fail
